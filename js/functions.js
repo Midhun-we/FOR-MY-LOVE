@@ -9,10 +9,10 @@ function setupGarden(){
  gardenCanvas.width=Math.max(1,Math.round(box.width*dpr));gardenCanvas.height=Math.max(1,Math.round(box.height*dpr));
  gardenCtx=gardenCanvas.getContext("2d");gardenCtx.setTransform(dpr,0,0,dpr,0,0);gardenCtx.globalCompositeOperation="lighter";
  garden=new Garden(gardenCtx,gardenCanvas);offsetX=box.width/2;offsetY=box.height/2-25;
- if(!heartStarted){heartStarted=true;setTimeout(startHeartAnimation,1700);}
+ 
 }
 $(function(){
- clientWidth=$window.width();clientHeight=$window.height();setupGarden();
+ clientWidth=$window.width();clientHeight=$window.height();setupGarden();\n // Start the flower-heart only when she scrolls down to its section.\n var gardenSection=document.querySelector("#birthday-note");\n if(gardenSection&&"IntersectionObserver" in window){var gardenObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting&&!heartStarted){heartStarted=true;$(".garden-wrap").addClass("garden-awake");startHeartAnimation();gardenObserver.unobserve(entry.target);}});},{threshold:.28});gardenObserver.observe(gardenSection);}else{heartStarted=true;startHeartAnimation();}\n // Bring each chapter into view gently as the page scrolls.\n var revealTargets=document.querySelectorAll(".letter-card,.final-section");\n revealTargets.forEach(function(el){el.classList.add("reveal-on-scroll");});\n if("IntersectionObserver" in window){var revealObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}});},{threshold:.16});revealTargets.forEach(function(el){revealObserver.observe(el);});}else{revealTargets.forEach(function(el){el.classList.add("is-visible");});}
  setInterval(function(){if(garden)garden.render();},Garden.options.growSpeed);
  var together=new Date(2005,11,5,0,0,0);timeElapse(together);setInterval(function(){timeElapse(together);},1000);
  $("#code").typewriter();
